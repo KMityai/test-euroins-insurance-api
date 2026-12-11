@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+    container_name: test-euroins-insurance-api
+    command: php -S 0.0.0.0:8000 -t public
+    user: "${UID:-1000}:${GID:-1000}"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      APP_ENV: dev
+      APP_SECRET: "test_task_secret_key"
+      COMPOSER_HOME: /tmp/composer
+    restart: unless-stopped
